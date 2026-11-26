@@ -13,26 +13,53 @@ const App = () => {
   useEffect(() => {
       const loggedInUser = localStorage.getItem("loggedInUser");
       if (loggedInUser) {
-        const userData = JSON.parse(loggedInUser)
-        // console.log(userData)
-       setUser(userData.role)
-        setLoggedInUserData(userData.data)
+        const parsed = JSON.parse(loggedInUser)
+        setUser(parsed.role)
+        setLoggedInUserData(parsed.data)
       }
   }, []);
+
+  useEffect(() => {
+    if (user === "employee" && loggedInUserData && Array.isArray(userData)) {
+      const freshUser = userData.find((e) => e.email === loggedInUserData.email || e.id === loggedInUserData.id)
+      if (freshUser && JSON.stringify(freshUser) !== JSON.stringify(loggedInUserData)) {
+        setLoggedInUserData(freshUser)
+      }
+    }
+  }, [userData, user, loggedInUserData]);
 
 
 
   
 
   const handlelogin = (email, password) => {
+    const loginIdentifier = email.trim().toLowerCase()
+    const storedAdmin = JSON.parse(localStorage.getItem("Admin") || "null")
 
-    if (email == "admin@me.com" && password == "123") {
+    if (
+      storedAdmin &&
+      loginIdentifier === storedAdmin.email.trim().toLowerCase() &&
+      password === storedAdmin.password
+    ) {
       setUser("admin");
       localStorage.setItem("loggedInUser", JSON.stringify({ role: "admin" }));
     }
 
-     else if (userData) {
-        const employee =  userData.find((e) => email == e.email && e.password == password)
+     else if (Array.isArray(userData)) {
+        const employeeWithStoredEmail = userData.find(
+          (e) => typeof e.email === "string" && loginIdentifier === e.email.trim().toLowerCase()
+        )
+        let employee = null
+        if (employeeWithStoredEmail) {
+          employee = employeeWithStoredEmail.password === password ? employeeWithStoredEmail : null
+        } else {
+          employee = userData.find(
+            (e) =>
+              ["Sanya", "Vani"].includes(e.firstName) &&
+              loginIdentifier === `${e.firstName.trim().toLowerCase()}@company.com` &&
+              e.password === password
+          )
+        }
         if(employee){
       setUser("employee");
       setLoggedInUserData(employee)
@@ -49,7 +76,7 @@ const App = () => {
   return (
     <>
       {!user ? <Login handlelogin={handlelogin}  /> : ""}
-      {user === "admin" && <AdminDashboard changeUser = {setUser} firstName = {"vipin"} />}
+      {user === "admin" && <AdminDashboard changeUser = {setUser} />}
       {user === "employee" && <EmployeeDashboard changeUser = {setUser} data = {loggedInUserData} />}
     </>
   );

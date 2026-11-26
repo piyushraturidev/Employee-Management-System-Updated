@@ -9,7 +9,7 @@ const AdminDashboard = (props) => {
 
   return (
     <div className="dashboard-shell">
-      <HEADER changeUser={props.changeUser} firstName="vipin" />
+      <HEADER changeUser={props.changeUser} firstName="Admin" />
       <main className="dashboard-main">
         <section className="admin-title-row">
           <div>

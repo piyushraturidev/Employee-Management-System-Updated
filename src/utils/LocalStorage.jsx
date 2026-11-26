@@ -1,13 +1,20 @@
 // localStorage.clear()
+export const employeeDisplayNames = {
+  1: "Samyak",
+  2: "Raturi",
+  3: "Vani",
+  4: "Bhardwaj",
+  5: "Sanya",
+}
+
 const employees = [
   {
     id: 1,
-    firstName: "samyak",
+    firstName: employeeDisplayNames[1],
     email: "samyak@company.com",
     password: "123",
     taskCounts: {
-      active: 1,
-      newTask: 2,
+      newTask: 1,
       completed: 1,
       failed: 1
     },
@@ -16,8 +23,10 @@ const employees = [
         title: "Prepare project report",
         description: "Summarize the current progress on client project Alpha.",
         date: "2025-11-10",
+        deadline: "2025-11-18",
+        dueDate: "2025-11-18",
         category: "Documentation",
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false
@@ -36,6 +45,8 @@ const employees = [
         title: "Team meeting",
         description: "Discuss next sprint goals with the dev team.",
         date: "2025-11-12",
+        deadline: "2025-11-16",
+        dueDate: "2025-11-16",
         category: "Meeting",
         active: false,
         newTask: false,
@@ -47,13 +58,12 @@ const employees = [
 
   {
     id: 2,
-    firstName: "bhardwaj",
+    firstName: employeeDisplayNames[4],
     email: "bhardwaj@company.com",
     password: "123",
     taskCounts: {
-      active: 3,
       newTask: 3,
-      completed: 1,
+      completed: 0,
       failed: 1
     },
     tasks: [
@@ -61,9 +71,11 @@ const employees = [
         title: "Design homepage banner",
         description: "Create a new hero banner for the upcoming sale.",
         date: "2025-11-10",
+        deadline: "2025-11-15",
+        dueDate: "2025-11-15",
         category: "Design",
-        active: true,
-        newTask: false,
+        active: false,
+        newTask: true,
         completed: false,
         failed: false
       },
@@ -81,9 +93,11 @@ const employees = [
         title: "Client feedback review",
         description: "Review and implement suggestions from the client.",
         date: "2025-11-12",
+        deadline: "2025-11-20",
+        dueDate: "2025-11-20",
         category: "Client Work",
-        active: true,
-        newTask: false,
+        active: false,
+        newTask: true,
         completed: false,
         failed: false
       },
@@ -102,12 +116,11 @@ const employees = [
 
   {
     id: 3,
-    firstName: "raturi",
+    firstName: employeeDisplayNames[2],
     email: "raturi@company.com",
     password: "123",
     taskCounts: {
-      active: 1,
-      newTask: 4,
+      newTask: 2,
       completed: 2,
       failed: 1
     },
@@ -116,8 +129,10 @@ const employees = [
         title: "API documentation",
         description: "Write API documentation for user module endpoints.",
         date: "2025-11-09",
+        deadline: "2025-11-14",
+        dueDate: "2025-11-14",
         category: "Documentation",
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false
@@ -156,9 +171,11 @@ const employees = [
         title: "Code review",
         description: "Review teammate’s pull requests and give feedback.",
         date: "2025-11-13",
+        deadline: "2025-11-19",
+        dueDate: "2025-11-19",
         category: "Code Review",
         active: false,
-        newTask: false,
+        newTask: true,
         completed: false,
         failed: false
       }
@@ -167,12 +184,11 @@ const employees = [
 
   {
     id: 4,
-    firstName: "neeraj",
-    email: "neeraj@company.com",
+    firstName: employeeDisplayNames[3],
+    email: "vani@company.com",
     password: "123",
     taskCounts: {
-      active: 1,
-      newTask: 5,
+      newTask: 2,
       completed: 1,
       failed: 1
     },
@@ -181,8 +197,10 @@ const employees = [
         title: "Test new login flow",
         description: "Perform unit and integration tests on new auth module.",
         date: "2025-11-09",
+        deadline: "2025-11-16",
+        dueDate: "2025-11-16",
         category: "Testing",
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false
@@ -192,7 +210,7 @@ const employees = [
         description: "Upgrade project dependencies to latest versions.",
         date: "2025-11-10",
         category: "Maintenance",
-        active: true,
+        active: false,
         newTask: false,
         completed: true,
         failed: false
@@ -201,9 +219,11 @@ const employees = [
         title: "Prepare deployment",
         description: "Set up staging environment for next version release.",
         date: "2025-11-12",
+        deadline: "2025-11-22",
+        dueDate: "2025-11-22",
         category: "DevOps",
         active: false,
-        newTask: false,
+        newTask: true,
         completed: false,
         failed: false
       },
@@ -222,12 +242,11 @@ const employees = [
 
   {
     id: 5,
-    firstName: "raunac",
-    email: "raunac@company.com",
+    firstName: employeeDisplayNames[5],
+    email: "sanya@company.com",
     password: "123",
     taskCounts: {
-      active: 1,
-      newTask: 6,
+      newTask: 2,
       completed: 1,
       failed: 1
     },
@@ -236,9 +255,11 @@ const employees = [
         title: "Write weekly blog post",
         description: "Write a tech article for the company blog.",
         date: "2025-11-09",
+        deadline: "2025-11-15",
+        dueDate: "2025-11-15",
         category: "Content",
-        active: true,
-        newTask: false,
+        active: false,
+        newTask: true,
         completed: false,
         failed: false
       },
@@ -248,7 +269,7 @@ const employees = [
         date: "2025-11-10",
         category: "Marketing",
         active: false,
-        newTask: true,
+        newTask: false,
         completed: true,
         failed: false
       },
@@ -256,9 +277,11 @@ const employees = [
         title: "Create analytics report",
         description: "Generate performance analytics for campaign results.",
         date: "2025-11-11",
+        deadline: "2025-11-21",
+        dueDate: "2025-11-21",
         category: "Analytics",
         active: false,
-        newTask: false,
+        newTask: true,
         completed: false,
         failed: false
       },
@@ -278,7 +301,7 @@ const employees = [
 
 const admin = {
   id: 101,
-  firstName: "vipin",
+  firstName: "Vipin",
   email: "admin@me.com",
   password: "123"
 };
